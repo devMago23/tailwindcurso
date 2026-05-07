@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Navigation Bar - Tailwind CSS Tutorial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-cyan-400 to-blue-500 min-h-screen">
+  <!-- Navigation Bar -->
+  <nav class="p-5 bg-white shadow-lg md:flex md:items-center md:justify-between relative">
+    <!-- Brand Section -->
+    <div class="flex justify-between items-center">
+      <span class="text-2xl font-semibold cursor-pointer flex items-center">
+        <!-- <img class="h-10 w-10 mr-3 rounded-lg shadow-md"
+          src="https://tailwindcss.com/_next/static/media/social-square.b622e290e82093c36cca57092ffe494f.jpg"
+          alt="Tailwind CSS Logo"> -->
+        <span class="text-gray-800">TailwindNav</span>
+      </span>
+
+      <!-- Mobile Menu Button -->
+      <span class="text-3xl cursor-pointer mx-2 md:hidden block text-gray-700 hover:text-cyan-500 transition-colors duration-300">
+        <ion-icon name="menu" onclick="toggleMenu(this)"></ion-icon>
+      </span>
+    </div>
+
+    <!-- Navigation Menu -->
+    <ul id="nav-menu" class="md:flex md:items-center z-10 md:z-auto md:static absolute bg-white w-full left-0 md:w-auto md:py-0 py-6 md:pl-0 pl-7 md:opacity-100 opacity-0 top-[-400px] transition-all ease-in-out duration-500 md:shadow-none shadow-lg">
+      <li class="mx-4 my-6 md:my-0">
+        <a href="#" class="text-xl text-gray-700 hover:text-cyan-500 duration-300 font-medium relative group">
+          HOME
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-500 group-hover:w-full transition-all duration-300"></span>
+        </a>
+      </li>
+      <li class="mx-4 my-6 md:my-0">
+        <a href="#" class="text-xl text-gray-700 hover:text-cyan-500 duration-300 font-medium relative group">
+          SERVICES
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-500 group-hover:w-full transition-all duration-300"></span>
+        </a>
+      </li>
+      <li class="mx-4 my-6 md:my-0">
+        <a href="#" class="text-xl text-gray-700 hover:text-cyan-500 duration-300 font-medium relative group">
+          ABOUT
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-500 group-hover:w-full transition-all duration-300"></span>
+        </a>
+      </li>
+      <li class="mx-4 my-6 md:my-0">
+        <a href="#" class="text-xl text-gray-700 hover:text-cyan-500 duration-300 font-medium relative group">
+          CONTACT
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-500 group-hover:w-full transition-all duration-300"></span>
+        </a>
+      </li>
+      <li class="mx-4 my-6 md:my-0">
+        <a href="#" class="text-xl text-gray-700 hover:text-cyan-500 duration-300 font-medium relative group">
+          BLOG
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-500 group-hover:w-full transition-all duration-300"></span>
+        </a>
+      </li>
+
+      <!-- CTA Button -->
+      <li class="mx-4 my-6 md:my-0">
+        <button class="bg-gradient-to-r from-cyan-400 to-cyan-500 text-white font-semibold duration-300 px-8 py-3 hover:from-cyan-500 hover:to-cyan-600 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all">
+          Get Started
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Demo Content -->
+  <main class="container mx-auto px-4 py-16">
+    <div class="text-center text-white">
+      <h1 class="text-5xl font-bold mb-6">Welcome to TailwindNav</h1>
+      <p class="text-xl opacity-90 max-w-2xl mx-auto">
+        This is a demonstration of a responsive navigation bar built with Tailwind CSS. 
+        Resize your browser or view on mobile to see the responsive behavior in action.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    function toggleMenu(hamburger) {
+      const navMenu = document.getElementById('nav-menu');
+      
+      if (hamburger.name === 'menu') {
+        // Open menu
+        hamburger.name = 'close';
+        navMenu.classList.remove('top-[-400px]', 'opacity-0');
+        navMenu.classList.add('top-[80px]', 'opacity-100');
+      } else {
+        // Close menu
+        hamburger.name = 'menu';
+        navMenu.classList.remove('top-[80px]', 'opacity-100');
+        navMenu.classList.add('top-[-400px]', 'opacity-0');
+      }
+    }
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('#nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        const hamburger = document.querySelector('ion-icon');
+        const navMenu = document.getElementById('nav-menu');
+        
+        if (window.innerWidth < 768) {
+          hamburger.name = 'menu';
+          navMenu.classList.remove('top-[80px]', 'opacity-100');
+          navMenu.classList.add('top-[-400px]', 'opacity-0');
+        }
+      });
+    });
+
+    // Handle window resize
+    window.addEventListener('resize', () => {
+      const navMenu = document.getElementById('nav-menu');
+      if (window.innerWidth >= 768) {
+        navMenu.classList.remove('top-[-400px]', 'opacity-0', 'top-[80px]', 'opacity-100');
+      }
+    });
+  </script>
+</body>
+
+</html>
